@@ -1,0 +1,20 @@
+{
+ "id": "aquarium-empire",
+ "title": "Aquarium Empire",
+ "slug": "aquarium-empire",
+ "order": 7,
+ "tagline": "Build a living aquarium, tank by tank.",
+ "category": "Progression Universe",
+ "tags": [
+  "Tycoon",
+  "Cozy"
+ ],
+ "version": "0.0.0",
+ "status": "planned",
+ "android_package": "com.baniantree.aquariumempire",
+ "platforms": [],
+ "languages": [
+  "en"
+ ],
+ "accessibility": []
+}
