@@ -43,7 +43,7 @@
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/aquarium-empire",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -84,6 +84,7 @@
   "privacyUrl": "/privacy",
   "releaseDate": "2027-01-02",
   "releaseNotes": [
+    "The visitors and the keeper are now people. Plain walls and floors let the fish stand out.",
     "The tanks are now real 3D. Turn them with your finger and watch every animal swim from all sides.",
     "A keeper can feed, clean, buy and release for you, with 1×, 2× and 4× speed. New: fish that swim with their tails, light in the water, bubbles, endless goals and a surprise to catch.",
     "First playable version, small on purpose."

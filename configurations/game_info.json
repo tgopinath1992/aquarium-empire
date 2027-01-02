@@ -9,7 +9,7 @@
     "Tycoon",
     "Cozy"
   ],
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "vertical-slice",
   "android_package": "com.baniantree.aquariumempire",
   "platforms": [

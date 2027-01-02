@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 - 2027-01-02
+The visitors and the keeper are now people. Plain walls and floors let the fish stand out.
+
 ## 0.3.0 - 2027-01-02
 The tanks are now real 3D. Turn them with your finger and watch every animal swim from all sides.
 

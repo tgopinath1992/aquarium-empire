@@ -15,7 +15,7 @@ const SHAPE := {"goldfish": [0.15, 90], "guppy": [0.1, 120], "angelfish": [0.16,
 const SPOTS := [Vector2(0.12, 0.34), Vector2(0.86, 0.4), Vector2(0.31, 0.62), Vector2(0.68, 0.28), Vector2(0.5, 0.48), Vector2(0.9, 0.66), Vector2(0.1, 0.6), Vector2(0.38, 0.32), Vector2(0.74, 0.58), Vector2(0.58, 0.68)]
 const BOX := [Vector3(7.4, 4.9, 4.4), Vector3(8.4, 5.2, 4.8), Vector3(9.4, 5.8, 5.6), Vector3(10.6, 6.4, 6.6), Vector3(11.6, 6.8, 7.4)]
 const TALL := {"snail": 1.0, "shrimp": 1.1, "starfish": 1.1, "arch": 2.3, "plant": 2.3, "seagrass": 2.4, "coral_red": 1.5, "coral_fan": 1.9}
-const GUESTS := ["bear", "rabbit", "mouse", "panda", "keeper"]
+const GUESTS := ["visitor1", "visitor2", "visitor3", "visitor4", "keeper"]
 const SAND := 0.34
 var game: AquariumGame
 var _fish: Array = []
@@ -223,25 +223,22 @@ func _build() -> void:
 		"bowl":
 			air(Color("6fb4d8"), Color("b8dcec"), Color("a87850"), 0.0)
 			light(Vector3(-48, 32, 0), Color("fff0d4"), 0.62, Color("d0d8ec"), 0.44)
-			for x in 9:
-				slab(Vector3((x - 4) * 2.4, -1.7, 0), Vector3(2.34, 0.3, 22), [Color("b88658"), Color("a87a4e"), Color("c09062")][x % 3])
+			slab(Vector3(0, -1.7, 0), Vector3(21.6, 0.3, 22), Color("b88658"))
 			still_t("stand", Transform3D(Basis.from_scale(Vector3(b.x + 0.5, 1.7, b.z + 0.5)), Vector3.ZERO))
 		"reef":
 			air(Color("1d3f86"), Color("3f7cc4"), Color("24406e"), 0.0)
 			light(Vector3(-52, 32, 0), Color("e8f6ff"), 0.74, Color("a8c4f0"), 0.5)
-			for x in 7:
-				for z in 7:
-					slab(Vector3((x - 3) * 3.0, -1.7, (z - 3) * 3.0), Vector3(2.96, 0.3, 2.96), Color("3a5c9a") if (x + z) % 2 else Color("456cae"))
+			slab(Vector3(0, -1.7, 0), Vector3(21, 0.3, 21), Color("4268a8"))
 			still_t("stand", Transform3D(Basis.from_scale(Vector3(b.x + 0.5, 1.7, b.z + 0.5)), Vector3.ZERO), Color("7a9ad8"))
 			edge = Color("bfe4ff")
 		_:
 			air(Color("1c7fc4"), Color("2f9cd0"), Color("1a5f94"), 0.0)
 			light(Vector3(-62, 28, 0), Color("dcf6ff"), 0.7, Color("8fc4ec"), 0.56)
 			slab(Vector3(0, -0.5, 0), Vector3(160, 1, 160), Color("9a9c80"))
-			for i in 60:
+			for i in 18:
 				var a := i * 2.4
-				var r := 12.5 + sqrt(i) * 2.2
-				var what: String = ["kelp", "rock", "coral_pink", "seagrass", "kelp", "coral_red", "anemone", "coral_fan"][i % 8]
+				var r := 13.5 + sqrt(i) * 3.6
+				var what: String = ["kelp", "rock", "seagrass"][i % 3]
 				still(what, Vector3(sin(a) * r, -0.5, cos(a) * r), a, {"kelp": 1.5, "rock": 2.6, "seagrass": 2.4}.get(what, 2.2), Color("a8c8e8"))
 			edge = Color("ffe08a")
 	# The glass box: its edges, the sand and what lies on it.
@@ -254,10 +251,10 @@ func _build() -> void:
 		for z in [-1.0, 1.0]:
 			_bar(Vector3(x * b.x * 0.5, b.y * 0.5, z * b.z * 0.5), Vector3(t, b.y, t), edge)
 	slab(Vector3(0, SAND, 0), Vector3(b.x - 0.1, SAND - 0.02, b.z - 0.1), Color("d8b878") if not sea else Color("c8b888"))
-	for i in 46:
+	for i in 14:
 		var a := i * 2.4
-		var r := sqrt((i + 0.5) / 46.0)
-		still("pebble", Vector3(sin(a) * r * b.x * 0.47, SAND - 0.02, cos(a) * r * b.z * 0.45), a, 0.8 + 0.25 * (i % 4), [Color("ff9ab0"), Color("fff6e0"), Color("8fd6e8"), Color("ffd27a"), Color("c8b0e0")][i % 5])
+		var r := sqrt((i + 0.5) / 14.0)
+		still("pebble", Vector3(sin(a) * r * b.x * 0.47, SAND - 0.02, cos(a) * r * b.z * 0.45), a, 0.8 + 0.25 * (i % 4), [Color("fff6e0"), Color("e8d6b4")][i % 2])
 	still("shell", Vector3(b.x * 0.3, SAND, b.z * 0.36), 0.5, 1.6)
 	still(["castle", "chest", "chest", "chest", "castle"][game.at], Vector3(-b.x * 0.3, SAND - 0.03, -b.z * 0.26), 0.35, 1.5)
 	keep()
@@ -373,8 +370,6 @@ func _around(calm: float) -> void:
 			for i in 6:
 				var at := out * far + Vector3(out.z, 0, -out.x) * (i - 2.5) * 3.2
 				put("wall", at - Vector3(0, 1.7, 0), side * PI * 0.5 + PI, 1.6, Color(0, 0, 0.06, 0), c)
-				if i % 2:
-					put("poster", at + Vector3(0, 1.6, 0) - out * 0.2, side * PI * 0.5 + PI, 1.7)
 			for i in 2:
 				put("pot", out * (far - 0.8) + Vector3(out.z, 0, -out.x) * (i * 12.0 - 6.0) - Vector3(0, 1.7, 0), 0.0, 1.8)
 		var n := 5 + 2 * game.at

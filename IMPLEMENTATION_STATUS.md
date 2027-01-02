@@ -1,4 +1,4 @@
-# Status: 0.3.0, small playable version
+# Status: 0.3.1, small playable version
 
 ## New in 0.2.0
 A keeper can feed, clean, buy and release for you, with 1×, 2× and 4× speed. New: fish that swim with their tails, light in the water, bubbles, endless goals and a surprise to catch.
