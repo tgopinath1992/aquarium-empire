@@ -3,8 +3,8 @@
   "slug": "aquarium-empire",
   "name": "Aquarium Empire",
   "tagline": "Build a living aquarium, tank by tank.",
-  "description": "Build a living aquarium, tank by tank. Tanks are small working ecosystems, and some animals are raised to be released.",
-  "overview": "Aquarium Empire is a planned game in the Progression Universe. Keep water, plants and fish in balance so visitors come and the next tank opens. You climb step by step: bedroom bowl, shop, reef hall, ocean tunnel, research aquarium. What makes it different: tanks are small working ecosystems, and some animals are raised to be released. The game has not been built yet, so there is nothing to play or download, and details may change.",
+  "description": "Feed 12 kinds of animals, keep the water clear with plants and snails, and nurse six rescued animals until they can go back to the sea.",
+  "overview": "It begins with one goldfish and a jar of flakes. Tap the water and it swims over to eat. Add more animals and the water turns cloudy, because every tank is a small ecosystem: animals make waste, plants, snails and shrimp clean it up, and all of them need space. Find the balance, then open a shop window, a reef hall, an ocean tunnel and a research aquarium, home to clownfish, octopuses, manta rays and a whale shark. Rescued animals arrive hurt. Feed them in clear water until they are strong, then let them go home. Nobody ever gets ill or dies in your care. This is an early, small version in English. It runs in the browser and has not been tested on many phones yet.",
   "category": "Progression Universe",
   "alsoIn": [
     "Simulation",
@@ -16,13 +16,34 @@
     "progression"
   ],
   "coverImage": "/games/aquarium-empire/card.jpg",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "/games/aquarium-empire/screen-desktop.jpg",
+      "alt": "A reef tank with clownfish, blue tangs and seahorses among corals",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/aquarium-empire/screen-desktop-2.jpg",
+      "alt": "A whale shark and manta rays in a deep blue tank, with the equipment list",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/aquarium-empire/screen-phone.jpg",
+      "alt": "A reef tank with clownfish, blue tangs and seahorses among corals, on a phone",
+      "kind": "phone"
+    },
+    {
+      "src": "/games/aquarium-empire/screen-phone-2.jpg",
+      "alt": "A whale shark and manta rays in a deep blue tank, with the equipment list, on a phone",
+      "kind": "phone"
+    }
+  ],
   "trailerUrl": null,
-  "gameUrl": null,
+  "gameUrl": "https://aquarium-empire-web.vercel.app",
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/aquarium-empire",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -32,7 +53,7 @@
   "difficulty": "Easy",
   "difficultyLevels": [],
   "featured": false,
-  "status": "coming-soon",
+  "status": "beta",
   "forKids": true,
   "ageRange": "6+",
   "devices": [
@@ -42,15 +63,31 @@
     "Desktop"
   ],
   "features": [
-    "Tanks that work as small ecosystems",
-    "From a bedroom bowl to an ocean tunnel",
-    "Balance water, plants and fish",
-    "Raise some animals to be released"
+    "12 kinds of animals, each with a short fact",
+    "Every tank is its own small ecosystem to balance",
+    "Five tanks, from a bedroom tank to a research aquarium",
+    "Six rescued animals to heal and release",
+    "Visitors keep paying while you are away",
+    "Saves on your device, with no login"
   ],
   "howToPlay": [
-    "Keep water, plants and fish in balance so visitors come and the next tank opens.",
-    "Bedroom bowl, shop, reef hall, ocean tunnel, research aquarium.",
-    "Tanks are small working ecosystems, and some animals are raised to be released."
+    "Tap the water to drop food. Only as much as they can eat.",
+    "Tap the green spots to wipe the glass.",
+    "Add plants and small helpers until the water stays clear.",
+    "Feed a rescued animal until it is strong, then release it."
   ],
-  "accent": "#23B5D3"
+  "accent": "#23B5D3",
+  "iconImage": "/games/aquarium-empire/icon.jpg",
+  "supportUrl": "https://github.com/tgopinath1992/aquarium-empire/issues/new/choose",
+  "privacyUrl": "/privacy",
+  "releaseDate": "2027-01-02",
+  "releaseNotes": [
+    "First playable version, small on purpose."
+  ],
+  "accessibility": [
+    "Keyboard play",
+    "Less movement",
+    "High contrast",
+    "Larger text"
+  ]
 }

@@ -1,0 +1,353 @@
+{
+ "offline_cap_hours": 8,
+ "tanks": [
+  {
+   "id": "bowl",
+   "cost": 0,
+   "space": 12,
+   "scene": "bowl",
+   "costs": 1
+  },
+  {
+   "id": "shop",
+   "cost": 350,
+   "space": 22,
+   "scene": "bowl",
+   "costs": 8
+  },
+  {
+   "id": "reef",
+   "cost": 11000,
+   "space": 34,
+   "scene": "reef",
+   "costs": 60
+  },
+  {
+   "id": "ocean",
+   "cost": 700000,
+   "space": 46,
+   "scene": "ocean",
+   "costs": 1500
+  },
+  {
+   "id": "research",
+   "cost": 22000000,
+   "space": 64,
+   "scene": "ocean",
+   "costs": 30000
+  }
+ ],
+ "animals": [
+  {
+   "id": "goldfish",
+   "tanks": [
+    0
+   ],
+   "size": 2,
+   "pay": 0.6,
+   "base_cost": 12,
+   "growth": 1.3
+  },
+  {
+   "id": "guppy",
+   "tanks": [
+    0,
+    1
+   ],
+   "size": 1,
+   "pay": 0.35,
+   "base_cost": 6,
+   "growth": 1.3
+  },
+  {
+   "id": "angelfish",
+   "tanks": [
+    1
+   ],
+   "size": 2,
+   "pay": 3,
+   "base_cost": 110,
+   "growth": 1.3
+  },
+  {
+   "id": "clownfish",
+   "tanks": [
+    2
+   ],
+   "size": 1,
+   "pay": 13,
+   "base_cost": 700,
+   "growth": 1.3
+  },
+  {
+   "id": "seahorse",
+   "tanks": [
+    2
+   ],
+   "size": 1,
+   "pay": 16,
+   "base_cost": 1200,
+   "growth": 1.3
+  },
+  {
+   "id": "tang",
+   "tanks": [
+    2
+   ],
+   "size": 2,
+   "pay": 34,
+   "base_cost": 2600,
+   "growth": 1.3
+  },
+  {
+   "id": "pufferfish",
+   "tanks": [
+    2
+   ],
+   "size": 2,
+   "pay": 50,
+   "base_cost": 4600,
+   "growth": 1.3
+  },
+  {
+   "id": "jellyfish",
+   "tanks": [
+    3
+   ],
+   "size": 2,
+   "pay": 170,
+   "base_cost": 20000,
+   "growth": 1.3
+  },
+  {
+   "id": "octopus",
+   "tanks": [
+    3
+   ],
+   "size": 3,
+   "pay": 430,
+   "base_cost": 62000,
+   "growth": 1.3
+  },
+  {
+   "id": "turtle",
+   "tanks": [
+    3,
+    4
+   ],
+   "size": 4,
+   "pay": 950,
+   "base_cost": 170000,
+   "growth": 1.3
+  },
+  {
+   "id": "manta",
+   "tanks": [
+    4
+   ],
+   "size": 6,
+   "pay": 4200,
+   "base_cost": 1000000,
+   "growth": 1.3
+  },
+  {
+   "id": "whaleshark",
+   "tanks": [
+    4
+   ],
+   "size": 10,
+   "pay": 15000,
+   "base_cost": 4500000,
+   "growth": 1.3
+  }
+ ],
+ "helpers": [
+  {
+   "id": "plant",
+   "tanks": [
+    0,
+    1
+   ],
+   "size": 1,
+   "clean": 1.0,
+   "beauty": 0.05,
+   "cost": 8
+  },
+  {
+   "id": "snail",
+   "tanks": [
+    0,
+    1
+   ],
+   "size": 1,
+   "clean": 2.0,
+   "beauty": 0,
+   "cost": 18
+  },
+  {
+   "id": "seagrass",
+   "tanks": [
+    2,
+    3,
+    4
+   ],
+   "size": 1,
+   "clean": 1.2,
+   "beauty": 0.04,
+   "cost": 9
+  },
+  {
+   "id": "shrimp",
+   "tanks": [
+    2,
+    3,
+    4
+   ],
+   "size": 1,
+   "clean": 2.4,
+   "beauty": 0,
+   "cost": 22
+  },
+  {
+   "id": "starfish",
+   "tanks": [
+    2,
+    3,
+    4
+   ],
+   "size": 2,
+   "clean": 5.0,
+   "beauty": 0,
+   "cost": 40
+  },
+  {
+   "id": "coral_red",
+   "tanks": [
+    2,
+    3
+   ],
+   "size": 1,
+   "clean": 0,
+   "beauty": 0.1,
+   "cost": 16
+  },
+  {
+   "id": "coral_fan",
+   "tanks": [
+    2,
+    3
+   ],
+   "size": 1,
+   "clean": 0,
+   "beauty": 0.12,
+   "cost": 26
+  },
+  {
+   "id": "arch",
+   "tanks": [
+    3,
+    4
+   ],
+   "size": 2,
+   "clean": 0,
+   "beauty": 0.28,
+   "cost": 60
+  }
+ ],
+ "upgrades": [
+  {
+   "id": "jar",
+   "base_cost": 40,
+   "growth": 4.2,
+   "max_level": 8
+  },
+  {
+   "id": "filter",
+   "base_cost": 70,
+   "growth": 4.6,
+   "max_level": 8
+  },
+  {
+   "id": "ticket",
+   "base_cost": 110,
+   "growth": 3.9,
+   "max_level": 12
+  },
+  {
+   "id": "pearl",
+   "base_cost": 260,
+   "growth": 5.5,
+   "max_level": 8
+  }
+ ],
+ "rescues": [
+  {
+   "id": "seahorse",
+   "tank": 2,
+   "meals": 20
+  },
+  {
+   "id": "pufferfish",
+   "tank": 2,
+   "meals": 25
+  },
+  {
+   "id": "octopus",
+   "tank": 3,
+   "meals": 30
+  },
+  {
+   "id": "turtle",
+   "tank": 3,
+   "meals": 35
+  },
+  {
+   "id": "manta",
+   "tank": 4,
+   "meals": 40
+  },
+  {
+   "id": "whaleshark",
+   "tank": 4,
+   "meals": 50
+  }
+ ],
+ "rescue_water": 60,
+ "achievements": [
+  {
+   "id": "fed",
+   "stat": "fed",
+   "goal": 100
+  },
+  {
+   "id": "wiped",
+   "stat": "wiped",
+   "goal": 40
+  },
+  {
+   "id": "clear",
+   "stat": "clear",
+   "goal": 600
+  },
+  {
+   "id": "kinds",
+   "stat": "kinds",
+   "goal": 12
+  },
+  {
+   "id": "research",
+   "stat": "tank",
+   "goal": 4
+  },
+  {
+   "id": "first",
+   "stat": "released",
+   "goal": 1
+  },
+  {
+   "id": "released",
+   "stat": "released",
+   "goal": 6
+  }
+ ]
+}

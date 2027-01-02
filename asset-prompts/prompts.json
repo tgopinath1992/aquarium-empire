@@ -4,6 +4,31 @@
    "size": "1536x1024",
    "transparent": false,
    "prompt": "Create an image, landscape 3:2 (1536x1024). Key art for a game called Aquarium Empire: a magnificent curved aquarium tank glowing in the centre, full of coral, sea plants, clownfish, a blue tang, a seahorse and a gentle sea turtle, with a small round goldfish bowl on a wooden stand in front of it and a grand glass ocean tunnel with a manta ray behind. Main subject centred, with spare room at left and right. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, warm key light from upper left, cool rim light, crisp silhouettes, saturated but natural colours. No people, no hands, no text, no letters, no logos, no watermark."
+  },
+  "fish-animals": {
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Create an image, landscape 1536x1024, fully transparent background. A game sprite sheet: exactly 12 separate friendly sea animals in a strict grid of 4 columns and 3 rows, each centred in its cell, same visual size, every animal in side view facing LEFT, clear empty space between them, nothing touching. Row 1: an orange goldfish; a small guppy with a rainbow tail; a silver striped freshwater angelfish; an orange and white clownfish. Row 2: a royal blue tang fish; a yellow seahorse; a round spotted pufferfish; a pink glowing jellyfish. Row 3: a red octopus; a graceful manta ray; a green sea turtle; a young whale shark with white spots. Premium stylised 3D mobile game art, chunky rounded shapes, big kind eyes, rich painterly materials, light from above, crisp silhouettes, saturated but natural colours. No people, no text, no letters, no grid lines, no watermark."
+  },
+  "fish-things": {
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Create an image, landscape 1536x1024, fully transparent background. A game sprite sheet: exactly 12 separate aquarium objects in a strict grid of 4 columns and 3 rows, each centred in its cell, same visual size, clear empty space between them, nothing touching. Row 1: a tall green water plant; a bunch of sea grass; a red branching coral; a purple fan coral. Row 2: a water snail with a spiral shell; a red and white cleaner shrimp; an orange starfish; a small stone arch for fish to swim through. Row 3: a jar of fish food flakes; an aquarium filter pump with bubbles; a blank golden admission ticket; a shiny pearl in an open shell. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, light from above, crisp silhouettes, saturated but natural colours. No people, no text, no letters, no grid lines, no watermark."
+  },
+  "fish-bowl": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: the inside of a cosy freshwater fish tank seen straight on, filling the whole picture; clear blue-green water with soft light rays from the top, a strip of smooth pebbles and sand along the bottom, a warm blurred bedroom with a window glowing faintly behind the glass. Calm, empty water in the middle. Premium stylised 3D mobile game art, rich painterly materials, saturated but natural colours. No fish, no people, no text, no letters, no watermark."
+  },
+  "fish-reef": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: inside a large coral reef aquarium seen straight on, filling the whole picture; bright turquoise water with soft light rays from the top, white sand along the bottom, low colourful corals and rocks only in the left and right corners and along the very bottom. Calm, empty water in the middle. Premium stylised 3D mobile game art, rich painterly materials, saturated but natural colours. No fish, no people, no text, no letters, no watermark."
+  },
+  "fish-ocean": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: a huge deep ocean aquarium seen straight on, filling the whole picture; rich deep blue water, grand light rays from far above, distant rock arches and a faint curved glass tunnel frame at the far back, smooth pale sand with a few dark rocks along the very bottom. Calm, empty water in the middle. Premium stylised 3D mobile game art, rich painterly materials, saturated but natural colours. No fish, no people, no text, no letters, no watermark."
   }
  }
 }
