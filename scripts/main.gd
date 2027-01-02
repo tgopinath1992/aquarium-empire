@@ -23,6 +23,9 @@ func _ready() -> void:
 	save_name = "aquarium_empire"
 	save_version = AquariumGame.SAVE_VERSION
 	stage_share = 0.53
+	lively = true
+	gift_icon = "things/pearl.webp"
+	goal_defs = [{"stat": "fed", "step": 12, "growth": 1.4}, {"stat": "buys", "step": 3, "growth": 1.25}, {"stat": "wiped", "step": 3, "growth": 1.3}, {"stat": "released", "step": 1, "top": 6}]
 	colors.merge({"paper": Color("d8eef3"), "card": Color("f8feff"), "ink": Color("0c2d3f"), "soft": Color("3f6475"), "line": Color("aed6e0"), "accent": Color("0a7390"), "good": Color("187350"), "night": Color("06202f")}, true)
 	for s in ["drop", "eat", "wipe", "buy", "good", "no"]:
 		BT.audio.register(s, "res://audio/%s.wav" % s)
@@ -48,6 +51,7 @@ func _make_stage() -> Control:
 	view.font = heading
 	view.eaten.connect(func(id: String, p: Vector2) -> void:
 		view.say(p, "+" + BTNumber.short(game.eat(id)), Color("ffe08a"))
+		fly_coins(p, 1)
 		BT.audio.play("eat", randf_range(0.9, 1.2), 0.6))
 	view.patient_fed.connect(func(p: Vector2) -> void:
 		view.say(p, "%d/%d" % [game.meals, int(game.patient().meals)], Color("a8ffc4"))
@@ -65,6 +69,37 @@ func _make_stage() -> Control:
 			BT.audio.play("drop", randf_range(0.9, 1.1), 0.5)
 			BT.haptics.pulse(4))
 	return view
+
+func _worth() -> float:
+	return maxf(game.rate(), 0.5)
+
+## The keeper: clean water first, then food, then new friends.
+func _auto() -> void:
+	if view.spots() > 1:
+		view.wipe_next()
+	elif game.food >= 4.0 and randf() < 0.6:
+		view.feed_one()
+	var coins := game.wallet.get_amount("coins")
+	var bought := false
+	# A helper when the water would not stay clear, or else the best animal that fits.
+	var dull := game.settles(game.at) < 80.0
+	for d in (game.cfg.helpers if dull else game.cfg.animals):
+		if not game.lives_here(d) or not game.fits(d):
+			continue
+		if dull and game.helper_cost(d.id) <= coins * 0.5:
+			bought = game.add_helper(d.id)
+		elif not dull and game.animal_cost(d.id) <= coins * 0.35:
+			bought = game.add_animal(d.id)
+		if bought:
+			break
+	if not bought:
+		bought = auto_buy(game.upgrades, 0.25)
+	if bought:
+		game.stats.add("buys")
+		BT.audio.play("buy", 1.0, 0.3)
+
+func _big() -> Callable:
+	return _release if game.is_strong() else (_open if game.can_open() and game.wallet.get_amount("coins") >= float(game.cfg.tanks[game.tanks.size()].cost) else Callable())
 
 func _arrow(text: String, label: String, step: int) -> Button:
 	var b := BTUI.button(text, Color(col("night"), 0.82), Color.WHITE, 34)
@@ -132,6 +167,8 @@ func _tick(delta: float) -> void:
 	game.tick(delta)
 
 func _update() -> void:
+	air.kind = "bubbles"
+	air.rays = 0.75
 	var own := game.wallet.get_amount("coins")
 	_coins.text = BTNumber.short(own)
 	_rate.text = BT.t("hud.rate", {"n": BTNumber.short(game.rate())})

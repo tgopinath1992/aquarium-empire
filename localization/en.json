@@ -125,5 +125,15 @@
  "animal.manta": "Manta ray",
  "animal.manta.fact": "Each manta ray has its own pattern of spots on its belly, like a fingerprint.",
  "animal.whaleshark": "Whale shark",
- "animal.whaleshark.fact": "The largest fish in the world eats some of the smallest food in the sea: plankton."
+ "animal.whaleshark.fact": "The largest fish in the world eats some of the smallest food in the sea: plankton.",
+ "auto.on": "Auto on",
+ "auto.off": "Auto off",
+ "auto.label": "Autopilot",
+ "speed.label": "Game speed",
+ "goal.take": "Collect",
+ "gift.got": "Lucky catch! +{n}",
+ "goal.buys": "Add {n} new things",
+ "goal.fed": "Feed {n} times",
+ "goal.wiped": "Clean {n} spots",
+ "goal.released": "Free {n} nursed animals"
 }

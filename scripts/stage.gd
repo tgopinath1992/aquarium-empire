@@ -25,6 +25,7 @@ var _bubbles: Array = []
 var _gone := {}
 var _tank := -1
 var _leaving := {}
+var _breath: Array = []
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_STOP
@@ -89,6 +90,10 @@ func _process(delta: float) -> void:
 		_swim(f, delta)
 	for f in _float:
 		f.t += delta
+	for b in _breath:
+		b.t += delta
+		b.p += Vector2(sin(_time * 5.0 + b.r * 9.0) * 16.0, -95.0) * delta
+	_breath = _breath.filter(func(b: Dictionary) -> bool: return b.t < 2.4)
 	_float = _float.filter(func(f: Dictionary) -> bool: return f.t < 1.1)
 	for k in _gone.keys():
 		_gone[k] -= delta
@@ -119,6 +124,8 @@ func _reach(f: Dictionary, p: Vector2) -> float:
 func _swim(f: Dictionary, delta: float) -> void:
 	f.born += delta
 	f.bite = maxf(f.bite - delta * 2.5, 0.0)
+	if BT.motion() and randf() < delta * (3.0 if f.bite > 0.0 else 0.12):
+		_breath.append({"p": f.p - Vector2(signf(f.face) * _wide(f) * 0.4, 0), "t": 0.0, "r": randf_range(3.0, 7.0)})
 	f.wait -= delta
 	var target: Dictionary = f.food
 	if not target.is_empty() and target.gone:
@@ -178,6 +185,24 @@ func feed(p: Vector2) -> void:
 		_food.append({"p": Vector2(clampf(p.x, 30, size.x - 30), clampf(p.y, size.y * 0.2, sand() - 30)), "t": 0.0, "s": randf() * TAU, "gone": false})
 	dropped.emit(fine)
 
+func spots() -> int:
+	var n := 0
+	for i in _spots():
+		if not _gone.has(i):
+			n += 1
+	return n
+
+## One flake, close to somebody. The animal being nursed comes first.
+func feed_one() -> void:
+	if _fish.is_empty():
+		return
+	var who: Dictionary = _fish.pick_random()
+	if game.patient_eats():
+		for f in _fish:
+			if f.patient:
+				who = f
+	feed(who.p + Vector2(randf_range(-90, 90), -110))
+
 func _spots() -> int:
 	return clampi(floori((96.0 - float(game.tanks[game.at].water)) / 8.0), 0, SPOTS.size())
 
@@ -195,6 +220,9 @@ func _draw() -> void:
 	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return SHAPE[a.id][0] > SHAPE[b.id][0])
 	for f in order:
 		_animal(f)
+	for b in _breath:
+		draw_circle(b.p, b.r, Color(0.8, 0.95, 1.0, 0.18 * (1.0 - b.t / 2.4)))
+		draw_arc(b.p, b.r, 0, TAU, 16, Color(1, 1, 1, 0.7 * (1.0 - b.t / 2.4)), 1.8, true)
 	for c in _food:
 		draw_set_transform(c.p, _time + c.s, Vector2.ONE)
 		draw_rect(Rect2(-8, -6, 16, 12), Color("7a2c0c"))
@@ -233,7 +261,8 @@ func _floor() -> void:
 		var at := Vector2(x * size.x, sand() + 18.0 + (i % 3) * 12.0)
 		if id in ["snail", "shrimp"] and BT.motion():
 			at.x += sin(_time * 0.25 + i) * size.x * 0.05
-		draw_texture_rect(_help[id], Rect2(at - Vector2(w * 0.5, w * 0.96), Vector2(w, w)), false)
+		var bow := w * 0.06 * sin(_time * 1.4 + i * 1.3) if BT.motion() and not id in ["snail", "shrimp", "starfish", "arch"] else 0.0
+		BTLively.bend(self, _help[id], Rect2(at - Vector2(w * 0.5, w * 0.96), Vector2(w, w)), func(u: float) -> float: return bow * (1.0 - u) * (1.0 + sin(_time * 2.0 + u * 5.0) * 0.5))
 
 func _animal(f: Dictionary) -> void:
 	var w: float = _wide(f) * (1.0 + 0.14 * f.bite) * minf(f.born * 3.0 + 0.2, 1.0)
@@ -246,7 +275,14 @@ func _animal(f: Dictionary) -> void:
 		squash = Vector2.ONE
 	var face: float = f.face if absf(f.face) > 0.18 else 0.18
 	draw_set_transform(f.p + Vector2(0, sway * 3.0 if BT.motion() else 0.0), tilt, Vector2(face, 1.0) * squash)
-	draw_texture_rect(_art[f.id], Rect2(-Vector2.ONE * w * 0.5, Vector2.ONE * w), false, Color(0.8, 0.84, 0.92) if f.patient and not game.is_strong() else Color.WHITE)
+	# Fish swim with the tail, and the soft ones with everything that hangs down.
+	var speed := clampf((f.v as Vector2).length() / 90.0, 0.35, 2.0)
+	var beat: float = _time * (5.0 + 3.0 * speed) + f.s
+	var deep: float = w * (0.05 if upright else 0.035 + 0.03 * speed) * (1.0 if BT.motion() else 0.0)
+	var from := 0.35 if upright else 0.3
+	BTLively.bend(self, _art[f.id], Rect2(-Vector2.ONE * w * 0.5, Vector2.ONE * w), func(u: float) -> float:
+		var k := maxf(u - from, 0.0) / (1.0 - from)
+		return sin(beat * (0.5 if upright else 1.0) - u * 4.0) * deep * k * (1.0 + k), Color(0.8, 0.84, 0.92) if f.patient and not game.is_strong() else Color.WHITE, not upright, 10)
 	draw_set_transform(Vector2.ZERO)
 	if f.patient:
 		var c: Vector2 = f.p - Vector2(0, w * 0.5 + 24.0)

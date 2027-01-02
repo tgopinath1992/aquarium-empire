@@ -4,7 +4,7 @@ config_version=5
 
 config/name="Aquarium Empire"
 config/description="Keep a clear tank, then give something back to the sea."
-config/version="0.1.0"
+config/version="0.2.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.024, 0.125, 0.184, 1)

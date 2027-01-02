@@ -1,28 +1,28 @@
 {
- "id": "aquarium-empire",
- "title": "Aquarium Empire",
- "slug": "aquarium-empire",
- "order": 7,
- "tagline": "Build a living aquarium, tank by tank.",
- "category": "Progression Universe",
- "tags": [
-  "Tycoon",
-  "Cozy"
- ],
- "version": "0.1.0",
- "status": "vertical-slice",
- "android_package": "com.baniantree.aquariumempire",
- "platforms": [
-  "Web",
-  "Android"
- ],
- "languages": [
-  "en"
- ],
- "accessibility": [
-  "Keyboard play",
-  "Less movement",
-  "High contrast",
-  "Larger text"
- ]
+  "id": "aquarium-empire",
+  "title": "Aquarium Empire",
+  "slug": "aquarium-empire",
+  "order": 7,
+  "tagline": "Build a living aquarium, tank by tank.",
+  "category": "Progression Universe",
+  "tags": [
+    "Tycoon",
+    "Cozy"
+  ],
+  "version": "0.2.0",
+  "status": "vertical-slice",
+  "android_package": "com.baniantree.aquariumempire",
+  "platforms": [
+    "Web",
+    "Android"
+  ],
+  "languages": [
+    "en"
+  ],
+  "accessibility": [
+    "Keyboard play",
+    "Less movement",
+    "High contrast",
+    "Larger text"
+  ]
 }
