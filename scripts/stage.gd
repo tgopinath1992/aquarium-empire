@@ -30,6 +30,7 @@ var _top := MeshInstance3D.new()
 
 func _ready() -> void:
 	super()
+	turn_hint_at = 0.27
 	models("res://assets/models.bin")
 	idle_turn = 0.0
 	idle_swing = 0.45
