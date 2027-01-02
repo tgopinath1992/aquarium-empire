@@ -64,5 +64,5 @@ names = ["goldfish", "guppy", "angelfish", "clownfish", "tang", "seahorse", "puf
 for im, n in zip(cells("fish-animals.webp", 4, 3, 384, 4), names): save(im, f"animals/{n}.webp", 90)
 names = ["plant", "seagrass", "coral_red", "coral_fan", "snail", "shrimp", "starfish", "arch", "jar", "filter", "ticket", "pearl"]
 for im, n in zip(cells("fish-things.webp", 4, 3, 256, 4, low=True), names): save(im, f"things/{n}.webp")
-for n in ["bowl", "reef", "ocean"]: scene(f"fish-{n}.webp", f"places/{n}.webp")
+# The painted places stay in documentation/originals: the game shows a 3D scene instead.
 brand(.49, .5, .95, 1, "animals/clownfish.webp")

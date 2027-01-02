@@ -49,11 +49,11 @@ func _make_stage() -> Control:
 	view = AquariumStage.new()
 	view.game = game
 	view.font = heading
-	view.eaten.connect(func(id: String, p: Vector2) -> void:
+	view.eaten.connect(func(id: String, p: Vector3) -> void:
 		view.say(p, "+" + BTNumber.short(game.eat(id)), Color("ffe08a"))
-		fly_coins(p, 1)
+		fly_coins(view.spot(p), 1)
 		BT.audio.play("eat", randf_range(0.9, 1.2), 0.6))
-	view.patient_fed.connect(func(p: Vector2) -> void:
+	view.patient_fed.connect(func(p: Vector3) -> void:
 		view.say(p, "%d/%d" % [game.meals, int(game.patient().meals)], Color("a8ffc4"))
 		BT.audio.play("eat", 1.35, 0.7)
 		if game.is_strong():
@@ -61,7 +61,7 @@ func _make_stage() -> Control:
 			toast(BT.t("ocean.ready"))
 			if tab == "ocean":
 				open_tab("ocean"))
-	view.wiped.connect(func(_p: Vector2) -> void:
+	view.wiped.connect(func(_p: Vector3) -> void:
 		BT.audio.play("wipe", randf_range(0.95, 1.1), 0.7)
 		BT.haptics.pulse(8))
 	view.dropped.connect(func(fine: bool) -> void:

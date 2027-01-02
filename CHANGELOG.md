@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 - 2027-01-02
+The tanks are now real 3D. Turn them with your finger and watch every animal swim from all sides.
+
 ## 0.2.0 - 2027-01-02
 A keeper can feed, clean, buy and release for you, with 1×, 2× and 4× speed. New: fish that swim with their tails, light in the water, bubbles, endless goals and a surprise to catch.
 
