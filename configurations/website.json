@@ -1,0 +1,56 @@
+{
+  "id": "p07",
+  "slug": "aquarium-empire",
+  "name": "Aquarium Empire",
+  "tagline": "Build a living aquarium, tank by tank.",
+  "description": "Build a living aquarium, tank by tank. Tanks are small working ecosystems, and some animals are raised to be released.",
+  "overview": "Aquarium Empire is a planned game in the Progression Universe. Keep water, plants and fish in balance so visitors come and the next tank opens. You climb step by step: bedroom bowl, shop, reef hall, ocean tunnel, research aquarium. What makes it different: tanks are small working ecosystems, and some animals are raised to be released. The game has not been built yet, so there is nothing to play or download, and details may change.",
+  "category": "Progression Universe",
+  "alsoIn": [
+    "Simulation",
+    "Casual"
+  ],
+  "tags": [
+    "tycoon",
+    "cozy",
+    "progression"
+  ],
+  "coverImage": "/games/aquarium-empire/card.jpg",
+  "screenshots": [],
+  "trailerUrl": null,
+  "gameUrl": null,
+  "googlePlayUrl": null,
+  "appStoreUrl": null,
+  "sourceUrl": "https://github.com/tgopinath1992/aquarium-empire",
+  "version": "0.0.0",
+  "updatedDate": "2027-01-02",
+  "playerMode": [
+    "single"
+  ],
+  "minPlayers": 1,
+  "maxPlayers": 1,
+  "difficulty": "Easy",
+  "difficultyLevels": [],
+  "featured": false,
+  "status": "coming-soon",
+  "forKids": true,
+  "ageRange": "6+",
+  "devices": [
+    "Web",
+    "Mobile web",
+    "Tablet",
+    "Desktop"
+  ],
+  "features": [
+    "Tanks that work as small ecosystems",
+    "From a bedroom bowl to an ocean tunnel",
+    "Balance water, plants and fish",
+    "Raise some animals to be released"
+  ],
+  "howToPlay": [
+    "Keep water, plants and fish in balance so visitors come and the next tank opens.",
+    "Bedroom bowl, shop, reef hall, ocean tunnel, research aquarium.",
+    "Tanks are small working ecosystems, and some animals are raised to be released."
+  ],
+  "accent": "#23B5D3"
+}
